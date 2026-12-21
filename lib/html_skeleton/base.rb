@@ -81,7 +81,7 @@ class HtmlSkeleton
   end
 
   def current_date
-    Time.respond_to?(:zone) && Time.zone ? Time.zone.today : Date.today
+    (Time.respond_to?(:zone) && Time.zone) ? Time.zone.today : Date.today
   end
 
   private

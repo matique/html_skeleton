@@ -48,7 +48,7 @@ class HtmlSkeletonCalendarMonthTest < Minitest::Spec
 
   def a_month_calendar(options = {})
     HtmlSkeleton.new.calendar(
-      { year: 2012, month: 8 }.merge(options)
+      {year: 2012, month: 8}.merge(options)
     )
   end
 

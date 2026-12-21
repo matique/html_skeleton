@@ -40,6 +40,6 @@ class HtmlSkeletonCalendarCustomizationTest < Minitest::Spec
   private
 
   def a_calendar(options = {})
-    HtmlSkeleton.new.calendar({ year: 2012 }.merge(options))
+    HtmlSkeleton.new.calendar({year: 2012}.merge(options))
   end
 end
