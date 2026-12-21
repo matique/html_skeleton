@@ -1,22 +1,24 @@
 if ENV["COVERAGE"]
   require "simplecov"
+
   SimpleCov.start do
     skip "/test/"
   end
 end
 
 require "minitest/autorun"
-require "active_record"
 
-class ActiveSupport::TestCase
-  private
+require "html_skeleton"
+require "date"
 
-  def assert_tag_count(str, tag, count)
-    arr = str.split(/<#{tag}[[:^alpha:]]/)
-    assert_equal count, arr.length - 1
-  end
+def assert_tag_count(html, tag, count)
+  matches = html.scan(/<#{tag}(?=[[:space:]>])/)
+  assert_equal count, matches.length
+end
 
-  def assert_css_class(str, tag, css_class)
-    assert_match %r{#{tag} class="#{css_class}"}, str
-  end
+def assert_css_class(html, tag, css_class)
+  assert_match(
+    %r{<#{Regexp.escape(tag)}\b[^>]*class="#{Regexp.escape(css_class)}"},
+    html
+  )
 end

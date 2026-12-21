@@ -1,4 +1,4 @@
-# HtmlSkeleton &emdash; Quick Guide
+# HtmlSkeleton &mdash; Quick Guide
 
 *HtmlSkeleton* is a small Ruby gem for generating HTML calendars and tables.
 

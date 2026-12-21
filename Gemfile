@@ -1,11 +1,15 @@
 source "https://rubygems.org"
 gemspec
 
-gem "rails"
-
 group :test do
-  gem "cuco"
+  gem "minitest"
+  gem "rake"
   gem "ricecream", require: false
   gem "simplecov", require: false
+  gem "sqlite3"
+end
+
+group :development do
+  gem "cuco", require: false
   gem "standard", require: false
 end
